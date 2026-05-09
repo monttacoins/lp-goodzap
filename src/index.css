@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Space+Grotesk:wght@300..700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* GoodZap Brand Colors - WhatsApp inspired */
+    --background: 210 20% 6%;
+    --foreground: 0 0% 98%;
+
+    --card: 210 18% 10%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 210 18% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    /* WhatsApp Green */
+    --primary: 142 70% 45%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 142 70% 55%;
+
+    --secondary: 210 15% 15%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 210 15% 18%;
+    --muted-foreground: 210 10% 60%;
+
+    --accent: 142 60% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 15% 20%;
+    --input: 210 15% 18%;
+    --ring: 142 70% 45%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(142, 70%, 45%) 0%, hsl(142, 80%, 35%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(210, 20%, 6%) 0%, hsl(210, 25%, 8%) 50%, hsl(142, 30%, 8%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(210, 18%, 12%) 0%, hsl(210, 18%, 8%) 100%);
+    --gradient-glow: radial-gradient(ellipse at center, hsl(142, 70%, 45%, 0.15) 0%, transparent 70%);
+    
+    --shadow-glow: 0 0 60px hsl(142, 70%, 45%, 0.3);
+    --shadow-card: 0 8px 32px hsl(0, 0%, 0%, 0.3);
+    --shadow-button: 0 4px 24px hsl(142, 70%, 45%, 0.4);
+
+    --sidebar-background: 210 20% 6%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 142 70% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 15% 15%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 210 15% 20%;
+    --sidebar-ring: 142 70% 45%;
+  }
+
+  .dark {
+    --background: 210 20% 6%;
+    --foreground: 0 0% 98%;
+    --card: 210 18% 10%;
+    --card-foreground: 0 0% 98%;
+    --popover: 210 18% 10%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 142 70% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 15% 15%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 210 15% 18%;
+    --muted-foreground: 210 10% 60%;
+    --accent: 142 60% 40%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 15% 20%;
+    --input: 210 15% 18%;
+    --ring: 142 70% 45%;
+    --sidebar-background: 210 20% 6%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 142 70% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 15% 15%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 210 15% 20%;
+    --sidebar-ring: 142 70% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .bg-hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  .bg-card-gradient {
+    background: var(--gradient-card);
+  }
+
+  .glow-effect {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .button-glow {
+    box-shadow: var(--shadow-button);
+  }
+
+  .glass-card {
+    @apply backdrop-blur-xl border border-border/50;
+    background: hsl(var(--card) / 0.8);
+  }
+
+  .floating {
+    animation: floating 6s ease-in-out infinite;
+  }
+
+  @keyframes floating {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px hsl(142, 70%, 45%, 0.3); }
+    50% { box-shadow: 0 0 40px hsl(142, 70%, 45%, 0.6); }
+  }
+}
